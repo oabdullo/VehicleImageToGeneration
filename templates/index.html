@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Classifier - Make, Model & Generation Detection</title>
+    
+    <!-- Materialize CSS -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="blue darken-2">
+        <div class="nav-wrapper container">
+            <a href="/" class="brand-logo">🚗 Vehicle Classifier</a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="/train"><i class="material-icons left">school</i>Train Model</a></li>
+            </ul>
+            <a href="/train" class="sidenav-trigger right" data-target="mobile-nav"><i class="material-icons">menu</i></a>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-nav">
+        <li><a href="/train"><i class="material-icons">school</i>Train Model</a></li>
+    </ul>
+
+    <div class="container" style="margin-top: 2rem;">
+        <div class="row">
+            <div class="col s12">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Vehicle Classification</span>
+                        <p>Upload an image to detect vehicle make, model, and generation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Upload Image</span>
+                        
+                        <div class="upload-area card-panel hoverable" id="uploadArea" style="border: 2px dashed #2196F3; padding: 3rem; text-align: center; cursor: pointer; background: #f5f5f5;">
+                            <div class="upload-content">
+                                <i class="material-icons large blue-text">cloud_upload</i>
+                                <h5>Drop your image here</h5>
+                                <p class="grey-text">or click to browse</p>
+                                <input type="file" id="fileInput" accept="image/*" hidden>
+                            </div>
+                        </div>
+
+                        <div class="preview-section" id="previewSection" style="display: none; margin-top: 2rem;">
+                            <div class="image-preview" style="position: relative; display: inline-block;">
+                                <img id="previewImage" src="" alt="Preview" class="responsive-img materialboxed" style="max-height: 500px;">
+                                <a class="btn-floating btn-small red" id="removeBtn" style="position: absolute; top: 10px; right: 10px;">
+                                    <i class="material-icons">close</i>
+                                </a>
+                            </div>
+                            <div class="center-align" style="margin-top: 1rem;">
+                                <button class="btn-large waves-effect waves-light blue" id="classifyBtn">
+                                    <i class="material-icons left">search</i>
+                                    <span class="btn-text">Classify Vehicle</span>
+                                    <div class="preloader-wrapper small active" style="display: none; margin-left: 10px;">
+                                        <div class="spinner-layer spinner-blue-only">
+                                            <div class="circle-clipper left">
+                                                <div class="circle"></div>
+                                            </div>
+                                            <div class="gap-patch">
+                                                <div class="circle"></div>
+                                            </div>
+                                            <div class="circle-clipper right">
+                                                <div class="circle"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="row">
+                <div class="col s12 m6">
+                    <div class="card blue darken-1">
+                        <div class="card-content white-text">
+                            <span class="card-title">Detection Results</span>
+                            <p><strong>Confidence:</strong> <span id="detectionConf">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col s12 m6">
+                    <div class="card">
+                        <div class="card-content">
+                            <span class="card-title">Make & Model</span>
+                            <ul class="collection" id="makeModelResults">
+                                <!-- Results will be inserted here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6">
+                    <div class="card">
+                        <div class="card-content">
+                            <span class="card-title">Generation</span>
+                            <ul class="collection" id="generationResults">
+                                <!-- Results will be inserted here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="card red lighten-4 error-message" id="errorMessage" style="display: none;">
+                    <div class="card-content">
+                        <span class="card-title red-text">Error</span>
+                        <p id="errorText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

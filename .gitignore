@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Models
+*.pt
+*.pth
+*.onnx
+*.pb
+*.h5
+models/*.pth
+models/*.pt
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# Dataset (keep structure, ignore images)
+dataset/make_model/*/
+dataset/generation/*/
+!dataset/make_model/.gitkeep
+!dataset/generation/.gitkeep
+dataset/training_metadata.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.bak
+
